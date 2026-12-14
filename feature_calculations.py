@@ -73,9 +73,7 @@ def get_velocity(targetLmIndex, isRight, frame, lms, fps):
 
     return velocity
 
-def calculate_features(video_path, feature_output_path):
-    lms = landmark_extraction.extract_landmarks(video_path)
-    fps = landmark_extraction.get_video_fps(video_path)
+def calculate_features(lms, fps, feature_output_path = None):
     features = []
 
     for frame in range(len(lms)):
@@ -108,6 +106,7 @@ def calculate_features(video_path, feature_output_path):
         ]
         features.append(frame_features)
     features = np.array(features)
-    np.save(feature_output_path, features)
+    if(not (feature_output_path == None)):
+        np.save(feature_output_path, features)
     return features
 

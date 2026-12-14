@@ -44,9 +44,9 @@ def main():
                 feature_output_path = os.path.join(feature_output_dir, base_name + "_features.npy")
 
                 print(f"Processing {video_path} -> {landmark_output_path}, {fps_output_path}")
-                all_frames = landmark_extraction.extract_landmarks(video_path, landmark_output_path)
-                landmark_extraction.extract_fps(video_path, fps_output_path, num_frames=len(all_frames))
-                feature_calculations.calculate_features(video_path, feature_output_path)
+                all_lms = landmark_extraction.extract_landmarks(video_path, landmark_output_path)
+                all_fps = landmark_extraction.extract_fps(video_path, fps_output_path, num_frames=len(all_lms))
+                feature_calculations.calculate_features(all_lms, all_fps, feature_output_path)
 
 
 if __name__ == "__main__":
