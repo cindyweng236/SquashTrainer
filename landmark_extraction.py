@@ -31,7 +31,7 @@ def extract_fps(video_path, output_path, num_frames, fallback_fps=30.0):
         json.dump(fps_data, f, indent=4)
     return fps
 
-def extract_landmarks(video_path, output_path):
+def extract_landmarks(video_path, output_path=None):
     cap = cv2.VideoCapture(video_path)
 
     mp_pose = mp.solutions.pose
@@ -70,7 +70,7 @@ def extract_landmarks(video_path, output_path):
 
     print(all_frames.shape)
 
-    np.save(output_path, all_frames)
-
+    if output_path is not None:
+        np.save(output_path, all_frames)
 
     return all_frames

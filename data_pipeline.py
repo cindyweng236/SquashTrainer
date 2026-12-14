@@ -47,12 +47,6 @@ def main():
                 all_frames = landmark_extraction.extract_landmarks(video_path, landmark_output_path)
                 landmark_extraction.extract_fps(video_path, fps_output_path, num_frames=len(all_frames))
                 feature_calculations.calculate_features(video_path, feature_output_path)
-    
-    # feature calculation
-    for video_root in video_roots:
-        if not os.path.isdir(video_root):
-            continue
-        
 
 
 if __name__ == "__main__":
